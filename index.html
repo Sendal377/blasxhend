@@ -181,7 +181,7 @@ button { position: relative; overflow: hidden; font-family: 'Orbitron', monospac
 .modal-btn-close { background: var(--np); color: #fff; }
 
 /* ================================================================
-   [C] TAB BAR — 3 tombol
+   [C] TAB BAR — 4 tombol
 ================================================================ */
 .tabbar { display: flex; gap: 10px; margin-bottom: 22px; padding: 6px; background: var(--panel); border: 1px solid rgba(0,240,255,.12); border-radius: 14px; position: relative; overflow: hidden; }
 .tabbar::after { content: ""; position: absolute; bottom: 0; left: 2%; right: 2%; height: 2px; background: linear-gradient(90deg, transparent, var(--nc), var(--nm), var(--nl), var(--na), var(--np), var(--nc), transparent); background-size: 300% auto; animation: stF 2s linear infinite; box-shadow: 0 0 10px var(--nc); }
@@ -323,6 +323,71 @@ button { position: relative; overflow: hidden; font-family: 'Orbitron', monospac
 
 .empty-row{ text-align:center; color:#655f50; padding:45px; font-style:italic; letter-spacing:.5px; }
 /* ================================================================
+   [D2] STYLE TAB 4 (DOC DEPO & DOC WITHDRAW)
+        Seluruh style file "Transaction Data Processor" di-scope
+        penuh ke #tab4 agar tidak menimpa style Tab 1-3.
+================================================================ */
+#tab4{
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+    color:#ffffff; line-height:1.4;
+    background:#0a0a0a; border-radius:16px; padding:16px;
+    position:relative; overflow:hidden;
+}
+#tab4 .control-panel{ background:#141414; border:1px solid #262626; border-top:3px solid #ffff00; border-radius:6px; padding:18px; margin-bottom:24px; box-shadow:0 4px 12px rgba(0,0,0,.5); }
+#tab4 .panel-header{ display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:10px; }
+#tab4 .panel-header h1{ font-size:18px; font-weight:700; color:#ffff00; letter-spacing:.5px; }
+#tab4 .stats-bar{ display:flex; gap:15px; font-size:13px; color:#a3a3a3; }
+#tab4 .stats-bar span strong{ color:#ffff00; }
+#tab4 textarea{ width:100%; height:120px; background:#050505; color:#e0e0e0; border:1px solid #333; border-radius:4px; padding:12px; font-family:'Consolas','Courier New',monospace; font-size:12px; resize:vertical; margin-bottom:14px; transition:border-color .2s; }
+#tab4 textarea:focus{ outline:none; border-color:#ffff00; }
+#tab4 .button-group{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+#tab4 button{ font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif; font-size:13px; font-weight:700; letter-spacing:normal; text-transform:none; padding:9px 16px; border-radius:4px; border:none; cursor:pointer; transition:all .15s ease; display:inline-flex; align-items:center; gap:6px; }
+#tab4 .btn-primary{ background:#ffff00; color:#000; }
+#tab4 .btn-primary:hover{ background:#e6e600; transform:translateY(-1px); }
+#tab4 .btn-secondary{ background:#262626; color:#fff; border:1px solid #404040; }
+#tab4 .btn-secondary:hover{ border-color:#ffff00; color:#ffff00; }
+#tab4 .btn-danger{ background:#2a1212; color:#ff4444; border:1px solid #5c1e1e; margin-left:auto; }
+#tab4 .btn-danger:hover{ background:#ff4444; color:#fff; }
+#tab4 .helper-hint{ margin-top:10px; font-size:12px; color:#a3a3a3; }
+#tab4 .helper-hint strong{ color:#ffff00; }
+#tab4 .workspace-wrapper{ width:100%; overflow-x:auto; background:#000; border:1px solid #262626; border-radius:6px; }
+#tab4 .split-container{ display:flex; min-width:1480px; background:#000; }
+#tab4 .doc-section{ flex:1; display:flex; flex-direction:column; }
+#tab4 .doc-header{ background:#000; color:#fff; text-align:center; font-size:20px; font-weight:800; padding:10px 0; letter-spacing:.5px; border-bottom:1px solid #1f1f1f; position:relative; }
+#tab4 .doc-header .copy-mini-btn{ position:absolute; right:12px; top:50%; transform:translateY(-50%); background:#1a1a1a; color:#ffff00; border:1px solid #333; font-size:11px; padding:4px 10px; border-radius:3px; }
+#tab4 .doc-header .copy-mini-btn:hover{ background:#ffff00; color:#000; }
+#tab4 .yellow-divider{ width:48px; min-width:48px; background:#ffff00; }
+#tab4 table{ width:100%; border-collapse:collapse; background:#000; color:#fff; font-size:12px; font-weight:700; }
+#tab4 thead th{ background:#0d0d0d; color:#ffff00; font-size:11px; text-transform:uppercase; padding:8px 6px; border-bottom:1px solid #222; letter-spacing:.5px; }
+#tab4 tbody tr{ height:44px; border-bottom:1px solid #111; transition:background-color .15s; }
+#tab4 tbody tr:hover{ background:#161616; }
+#tab4 tbody tr.row-copied{ background:#141405; }
+#tab4 td{ padding:6px; text-align:center; vertical-align:middle; white-space:nowrap; }
+#tab4 td.copyable-cell{ cursor:pointer; position:relative; border-radius:3px; transition:background-color .15s,color .15s; }
+#tab4 td.copyable-cell:hover{ background:#222200; color:#ffff00; }
+#tab4 td.copyable-cell.cell-flash{ background:#ffff00 !important; color:#000 !important; }
+#tab4 .col-bank{ width:9%; }
+#tab4 .col-rek{ width:15%; }
+#tab4 .col-user{ width:13%; }
+#tab4 .col-trx{ width:31%; font-family:'Consolas','Courier New',monospace; font-size:11px; }
+#tab4 .col-empty{ width:9%; }
+#tab4 .col-nama{ width:20%; }
+#tab4 .col-nom{ width:13%; }
+#tab4 .col-aksi{ width:10%; }
+#tab4 .btn-row-copy{ background:#1a1a1a; color:#ffff00; border:1px solid #3a3a00; font-size:11px; font-weight:700; padding:4px 9px; border-radius:3px; }
+#tab4 .btn-row-copy:hover{ background:#ffff00; color:#000; border-color:#ffff00; }
+#tab4 .btn-row-copy.copied{ background:#ffff00; color:#000; border-color:#ffff00; }
+#tab4 .empty-state{ text-align:center; color:#555; padding:40px 10px !important; font-weight:400; font-style:italic; }
+#t4-toast{ position:fixed; bottom:24px; right:24px; background:#ffff00; color:#000; padding:10px 20px; border-radius:4px; font-weight:700; font-size:13px; box-shadow:0 4px 15px rgba(255,255,0,.3); opacity:0; pointer-events:none; transform:translateY(10px); transition:all .25s ease; z-index:9999; }
+#t4-toast.show{ opacity:1; transform:translateY(0); }
+@media (max-width:700px){
+    #tab4{ padding:10px; border-radius:12px; }
+    #tab4 .control-panel{ padding:12px; }
+    #tab4 .panel-header h1{ font-size:15px; }
+    #tab4 .stats-bar{ flex-wrap:wrap; gap:8px; font-size:11px; }
+}
+
+/* ================================================================
    [E] RESPONSIVE
 ================================================================ */
 @media (max-width:700px){
@@ -368,6 +433,7 @@ button { position: relative; overflow: hidden; font-family: 'Orbitron', monospac
             <button class="tab-btn active" onclick="showTab('tab1', this)">&#9851; SC DEPO BCA</button>
             <button class="tab-btn tgold" onclick="showTab('tab2', this)">&#9889; WD ALL BANK</button>
             <button class="tab-btn tgold" onclick="showTab('tab3', this)">&#9878; WD REPORT</button>
+            <button class="tab-btn tgold" onclick="showTab('tab4', this)">&#9881; ZONAMAIN</button>
         </div>
 
         <!-- ===== TAB 1 : SC DEPO BCA ===== -->
@@ -597,6 +663,97 @@ button { position: relative; overflow: hidden; font-family: 'Orbitron', monospac
         </div>
 
     </div>
+
+        <!-- ===== TAB 4 : DOC DEPO & DOC WITHDRAW ===== -->
+        <div id="tab4" class="tab-panel">
+            <div class="control-panel">
+                <div class="panel-header">
+                    <h1>TRANSACTION DATA PROCESSOR</h1>
+                    <div class="stats-bar">
+                        <span>Total Diproses: <strong id="t4-count-total">0</strong></span>
+                        <span>DOC Depo: <strong id="t4-count-depo">0</strong></span>
+                        <span>DOC Withdraw: <strong id="t4-count-wd">0</strong></span>
+                    </div>
+                </div>
+
+                <textarea id="t4-raw-input" placeholder="Tempel (Paste) data mentah transaksi di sini...
+Mendukung copy-paste langsung dari Google Sheets / Excel maupun teks blok (Order / IDN / WD, Bank, Nama Rek, No Rek, Username, Nominal)."></textarea>
+
+                <div class="button-group" style="margin-bottom: 10px;">
+                    <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: 13px; font-weight: 700; color: #ffff00; user-select: none;">
+                        <input type="checkbox" id="t4-toggle-ewallet-prefix" checked onchange="t4ReprocessExistingData()" style="width: 16px; height: 16px; accent-color: #ffff00; cursor: pointer;">
+                        <span>TAMBAH PREFIX E-WALLET &nbsp; DANA 3901 / GOPAY 70001 / OVO 39358 / LINKAJA 09110</span>
+                    </label>
+                </div>
+                <div class="button-group">
+                    <button class="btn-primary" onclick="t4ProcessData()">⚡ Proses Data</button>
+                    <button class="btn-secondary" onclick="t4CopyAllTableData('depo')">📄 Salin Semua DOC Depo</button>
+                    <button class="btn-secondary" onclick="t4CopyAllTableData('withdraw')">📄 Salin Semua DOC Withdraw</button>
+                    <button class="btn-danger" onclick="t4ClearAllData()">🗑️ Hapus Semua</button>
+                </div>
+
+                <div class="helper-hint">
+                    💡 <strong>Tips Salin Satu per Satu:</strong> Klik tombol <strong>Salin</strong> di ujung kanan baris untuk menyalin 1 baris penuh, atau <strong>klik langsung pada teks/angka sel mana pun</strong> (Bank, No Rek, Username, TRX ID, Nama, Nominal) untuk menyalin item tersebut saja.
+                </div>
+            </div>
+
+            <div class="workspace-wrapper">
+                <div class="split-container">
+                    <div class="doc-section">
+                        <div class="doc-header">
+                            DOC Depo
+                            <button class="copy-mini-btn" onclick="t4CopyAllTableData('depo')" title="Salin seluruh tabel DOC Depo">Salin Semua</button>
+                        </div>
+                        <table id="t4-table-depo">
+                            <thead>
+                                <tr>
+                                    <th class="col-bank">BANK</th>
+                                    <th class="col-rek">NO REK</th>
+                                    <th class="col-user">USERNAME</th>
+                                    <th class="col-trx">TRX ID</th>
+                                    <th class="col-empty"></th>
+                                    <th class="col-nom">NOMINAL</th>
+                                    <th class="col-aksi">AKSI</th>
+                                </tr>
+                            </thead>
+                            <tbody id="t4-tbody-depo">
+                                <tr>
+                                    <td colspan="7" class="empty-state">Belum ada data Depo. Tempel data di atas lalu klik "Proses Data".</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="yellow-divider"></div>
+
+                    <div class="doc-section">
+                        <div class="doc-header">
+                            DOC WITHDRAW
+                            <button class="copy-mini-btn" onclick="t4CopyAllTableData('withdraw')" title="Salin seluruh tabel DOC WITHDRAW">Salin Semua</button>
+                        </div>
+                        <table id="t4-table-withdraw">
+                            <thead>
+                                <tr>
+                                    <th class="col-bank">BANK</th>
+                                    <th class="col-rek">NO REK</th>
+                                    <th class="col-user">USERNAME</th>
+                                    <th class="col-nama">NAMA REKENING</th>
+                                    <th class="col-nom">NOMINAL</th>
+                                    <th class="col-aksi">AKSI</th>
+                                </tr>
+                            </thead>
+                            <tbody id="t4-tbody-withdraw">
+                                <tr>
+                                    <td colspan="6" class="empty-state">Belum ada data Withdraw. Tempel data di atas lalu klik "Proses Data".</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="t4-toast" class="t4-toast">Pesan Notifikasi</div>
+        </div>
 
     <!-- ===== Modal Tab 1 ===== -->
     <div id="copyModal" class="modal-overlay">
@@ -2246,6 +2403,396 @@ function showWdToast(message){
     wdToastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 1800);
 }
 
+</script>
+
+<script>
+/* ================================================================
+   SCRIPT 4 — DOC DEPO & DOC WITHDRAW (TAB 4)
+   Di-salin dari file "Transaction Data Processor".
+   HANYA nama fungsi & id elemen yang bentrok dengan Script 1-3
+   yang di-rename (logika di dalamnya TIDAK DIUBAH):
+     showToast    -> t4ShowToast    (bentrok dengan Script 2)
+     clearAllData -> t4ClearAllData (bentrok dengan Script 1)
+     escapeHtml   -> t4EscapeHtml
+   Semua id elemen diberi prefix "t4-" agar tidak bentrok.
+================================================================ */
+let t4DepoRecords = [];
+let t4WithdrawRecords = [];
+let t4SeenKeys = new Set();
+
+// Format angka dengan pemisah ribuan koma
+function t4FormatThousands(num, isNegative = false) {
+    const cleanNum = Math.abs(parseInt(String(num).replace(/[^\d]/g, ''), 10));
+    if (isNaN(cleanNum)) return '0';
+    const formatted = cleanNum.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return isNegative ? `-${formatted}` : formatted;
+}
+
+// Notifikasi toast singkat
+function t4ShowToast(message) {
+    const toast = document.getElementById('t4-toast');
+    toast.textContent = message;
+    toast.classList.add('show');
+    setTimeout(() => {
+        toast.classList.remove('show');
+    }, 2200);
+}
+
+// Fungsi helper penyalinan ke clipboard dengan fallback
+function t4WriteToClipboard(text, successMessage) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+            t4ShowToast(successMessage);
+        }).catch(() => {
+            t4FallbackCopyText(text, successMessage);
+        });
+    } else {
+        t4FallbackCopyText(text, successMessage);
+    }
+}
+
+function t4FallbackCopyText(text, successMessage) {
+    const tempArea = document.createElement('textarea');
+    tempArea.value = text;
+    tempArea.style.position = 'fixed';
+    tempArea.style.opacity = '0';
+    document.body.appendChild(tempArea);
+    tempArea.select();
+    document.execCommand('copy');
+    document.body.removeChild(tempArea);
+    t4ShowToast(successMessage);
+}
+
+// Salin satu sel saat diklik
+function t4CopySingleCell(tdElement, label) {
+    const value = tdElement.textContent.trim();
+    if (!value || value === '-') return;
+
+    t4WriteToClipboard(value, `📋 ${label} disalin: ${value}`);
+
+    // Efek kilat kuning pada sel yang diklik
+    tdElement.classList.add('cell-flash');
+    setTimeout(() => {
+        tdElement.classList.remove('cell-flash');
+    }, 350);
+}
+
+// Salin satu baris penuh (format Tab-Separated untuk spreadsheet, menyertakan 1 kolom kosong setelah TRX ID pada Depo)
+function t4CopySingleRow(type, index, btnElement) {
+    const records = type === 'depo' ? t4DepoRecords : t4WithdrawRecords;
+    const row = records[index];
+    if (!row) return;
+
+    const line = type === 'depo'
+        ? `${row.bank}\t${row.noRek}\t${row.username}\t${row.trxId}\t\t${row.nominal}`
+        : `${row.bank}\t${row.noRek}\t${row.username}\t${row.namaRek}\t${row.nominal}`;
+
+    t4WriteToClipboard(line, `✅ Baris #${index + 1} (${row.username}) berhasil disalin!`);
+
+    // Tandai baris dan tombol bahwa sudah disalin
+    const tr = btnElement.closest('tr');
+    if (tr) tr.classList.add('row-copied');
+
+    btnElement.classList.add('copied');
+    btnElement.textContent = '✓ Tersalin';
+    setTimeout(() => {
+        btnElement.classList.remove('copied');
+        btnElement.textContent = 'Salin';
+    }, 1500);
+}
+
+// Memperbarui statistik
+function t4UpdateStats() {
+    document.getElementById('t4-count-depo').textContent = t4DepoRecords.length;
+    document.getElementById('t4-count-wd').textContent = t4WithdrawRecords.length;
+    document.getElementById('t4-count-total').textContent = t4DepoRecords.length + t4WithdrawRecords.length;
+}
+
+// Parser blok transaksi mentah
+function t4ParseRawTransactions(rawText) {
+    const results = [];
+    if (!rawText || !rawText.trim()) return results;
+
+    const cleanedText = rawText.replace(/\r\n/g, '\n');
+    const blocks = cleanedText.split(/(?=Order\s*:)/i).filter(b => /Order\s*:/i.test(b));
+
+    blocks.forEach(block => {
+        const flatBlock = block.replace(/"/g, ' ').replace(/\t/g, ' ');
+
+        let trxId = '';
+        let bank = '';
+        let namaRek = '';
+        let noRek = '';
+        let username = '';
+        let nominal = 0;
+        let jenis = 'BOTH';
+
+        const upperBlock = flatBlock.toUpperCase();
+        if (/\b(JENIS|TIPE|TYPE)\s*:\s*(DEPO|DEPOSIT)\b/.test(upperBlock)) {
+            jenis = 'DEPO';
+        } else if (/\b(JENIS|TIPE|TYPE)\s*:\s*(WD|WITHDRAW)\b/.test(upperBlock)) {
+            jenis = 'WITHDRAW';
+        }
+
+        const orderMatch = flatBlock.match(/Order\s*:\s*([A-Za-z0-9\-_]+)/i);
+        if (orderMatch) trxId = orderMatch[1].trim();
+
+        const bankMatch = flatBlock.match(/Bank\s*:\s*([A-Za-z0-9\s\-_]+?)(?=\s*(?:Nama\s*Rek|No\s*Rek|\n|$))/i);
+        if (bankMatch) bank = bankMatch[1].trim().toUpperCase();
+
+        const namaMatch = flatBlock.match(/Nama\s*Rek(?:ening)?\s*:\s*([^\n\r]+?)(?=\s*(?:No\s*Rek|Bank|Order|IDN|WD\s*:|$))/i);
+        if (namaMatch) namaRek = namaMatch[1].trim();
+
+        const noRekMatch = flatBlock.match(/No\s*Rek(?:ening)?\s*:\s*([0-9\-]+)/i);
+        if (noRekMatch) noRek = noRekMatch[1].replace(/[^\d]/g, '').trim();
+
+        const afterNoRek = noRekMatch
+            ? flatBlock.slice(flatBlock.indexOf(noRekMatch[0]) + noRekMatch[0].length)
+            : flatBlock;
+
+        const cleanedTail = afterNoRek
+            .replace(/Validasi\s*:\s*\w+/gi, ' ')
+            .replace(/IDN\s*:\s*\w+/gi, ' ')
+            .replace(/WD\s*:\s*\w+/gi, ' ')
+            .replace(/20\d{2}-\d{2}-\d{2}.*$/gm, ' ')
+            .replace(/\b(togelon|V2MIH|XPAY)\b/gi, ' ')
+            .trim();
+
+        const nomMatch = cleanedTail.match(/(?:^|\s)(-?\d{1,3}(?:[.,]\d{3})+|\d{4,})(?=\s|$)/);
+        if (nomMatch) {
+            nominal = parseInt(nomMatch[1].replace(/[^\d]/g, ''), 10);
+        }
+
+        const tokens = cleanedTail.split(/\s+/).filter(t => t.length > 0);
+        for (let token of tokens) {
+            if (/^-?[\d.,]+$/.test(token)) continue;
+            if (/^[A-Za-z0-9_.-]{3,30}$/.test(token)) {
+                username = token;
+                break;
+            }
+        }
+
+        if (trxId && (bank || noRek)) {
+            results.push({
+                trxId,
+                bank: bank || '-',
+                noRek: noRek || '-',
+                username: username || '-',
+                namaRek: namaRek || '-',
+                nominal: nominal || 0,
+                jenis
+            });
+        }
+    });
+
+    return results;
+}
+
+const T4_EWALLET_PREFIXES = {
+    'DANA': '3901',
+    'GOPAY': '70001',
+    'OVO': '39358',
+    'LINKAJA': '09110'
+};
+
+function t4IsEwalletPrefixEnabled() {
+    const cb = document.getElementById('t4-toggle-ewallet-prefix');
+    return cb ? cb.checked : true;
+}
+
+function t4FormatNoRekWithPrefix(noRek, bank) {
+    const cleanRek = String(noRek || '').trim();
+    if (!cleanRek || cleanRek === '-') return cleanRek;
+    if (!t4IsEwalletPrefixEnabled()) return cleanRek;
+
+    const normalizedBank = String(bank || '').trim().toUpperCase();
+    const prefix = T4_EWALLET_PREFIXES[normalizedBank];
+    if (!prefix) return cleanRek;
+
+    if (!cleanRek.startsWith(prefix)) {
+        return prefix + cleanRek;
+    }
+    return cleanRek;
+}
+
+function t4ReprocessExistingData() {
+    const rawInput = document.getElementById('t4-raw-input').value;
+    if (!rawInput.trim()) return;
+    const parsedItems = t4ParseRawTransactions(rawInput);
+    if (parsedItems.length === 0) return;
+
+    t4DepoRecords = [];
+    t4WithdrawRecords = [];
+    t4SeenKeys.clear();
+
+    parsedItems.forEach(item => {
+        const uniqueKey = `${item.trxId}_${item.noRek}_${item.nominal}_${item.jenis}`;
+        if (t4SeenKeys.has(uniqueKey)) return;
+        t4SeenKeys.add(uniqueKey);
+
+        if (item.jenis === 'DEPO' || item.jenis === 'BOTH') {
+            t4DepoRecords.push({
+                bank: item.bank,
+                noRek: item.noRek,
+                username: item.username,
+                trxId: item.trxId,
+                nominal: t4FormatThousands(item.nominal, true)
+            });
+        }
+
+        if (item.jenis === 'WITHDRAW' || item.jenis === 'BOTH') {
+            t4WithdrawRecords.push({
+                bank: item.bank,
+                noRek: t4FormatNoRekWithPrefix(item.noRek, item.bank),
+                username: item.username,
+                namaRek: item.namaRek,
+                nominal: t4FormatThousands(item.nominal, false)
+            });
+        }
+    });
+
+    t4RenderTables();
+    t4UpdateStats();
+    t4ShowToast(t4IsEwalletPrefixEnabled()
+        ? '✅ Prefix E-Wallet aktif (DANA 3901 / GOPAY 70001 / OVO 39358 / LINKAJA 09110).'
+        : 'ℹ️ Prefix E-Wallet dinonaktifkan.');
+}
+
+// Proses input dan tampilkan ke tabel
+function t4ProcessData() {
+    const rawInput = document.getElementById('t4-raw-input').value;
+    if (!rawInput.trim()) {
+        t4ShowToast('⚠️ Silakan masukkan data transaksi terlebih dahulu.');
+        return;
+    }
+
+    const parsedItems = t4ParseRawTransactions(rawInput);
+    if (parsedItems.length === 0) {
+        t4ShowToast('⚠️ Format data tidak dikenali. Pastikan memuat "Order :", "Bank :", dan "No Rek :".');
+        return;
+    }
+
+    let addedCount = 0;
+    let duplicateCount = 0;
+
+    parsedItems.forEach(item => {
+        const uniqueKey = `${item.trxId}_${item.noRek}_${item.nominal}_${item.jenis}`;
+        if (t4SeenKeys.has(uniqueKey)) {
+            duplicateCount++;
+            return;
+        }
+        t4SeenKeys.add(uniqueKey);
+        addedCount++;
+
+        if (item.jenis === 'DEPO' || item.jenis === 'BOTH') {
+            t4DepoRecords.push({
+                bank: item.bank,
+                noRek: item.noRek,
+                username: item.username,
+                trxId: item.trxId,
+                nominal: t4FormatThousands(item.nominal, true)
+            });
+        }
+
+        if (item.jenis === 'WITHDRAW' || item.jenis === 'BOTH') {
+            t4WithdrawRecords.push({
+                bank: item.bank,
+                noRek: t4FormatNoRekWithPrefix(item.noRek, item.bank),
+                username: item.username,
+                namaRek: item.namaRek,
+                nominal: t4FormatThousands(item.nominal, false)
+            });
+        }
+    });
+
+    t4RenderTables();
+    t4UpdateStats();
+
+    if (duplicateCount > 0) {
+        t4ShowToast(`✅ ${addedCount} data diproses (${duplicateCount} duplikat diabaikan).`);
+    } else {
+        t4ShowToast(`✅ Berhasil memproses ${addedCount} data transaksi.`);
+    }
+}
+
+// Render ulang isi tabel
+function t4RenderTables() {
+    const tbodyDepo = document.getElementById('t4-tbody-depo');
+    const tbodyWithdraw = document.getElementById('t4-tbody-withdraw');
+
+    if (t4DepoRecords.length === 0) {
+        tbodyDepo.innerHTML = `<tr><td colspan="7" class="empty-state">Belum ada data Depo.</td></tr>`;
+    } else {
+        tbodyDepo.innerHTML = t4DepoRecords.map((row, idx) => `
+            <tr>
+                <td class="col-bank copyable-cell" title="Klik untuk menyalin Bank" onclick="t4CopySingleCell(this, 'Bank')">${t4EscapeHtml(row.bank)}</td>
+                <td class="col-rek copyable-cell" title="Klik untuk menyalin No Rek" onclick="t4CopySingleCell(this, 'No Rek')">${t4EscapeHtml(row.noRek)}</td>
+                <td class="col-user copyable-cell" title="Klik untuk menyalin Username" onclick="t4CopySingleCell(this, 'Username')">${t4EscapeHtml(row.username)}</td>
+                <td class="col-trx copyable-cell" title="Klik untuk menyalin TRX ID" onclick="t4CopySingleCell(this, 'TRX ID')">${t4EscapeHtml(row.trxId)}</td>
+                <td class="col-empty"></td>
+                <td class="col-nom copyable-cell" title="Klik untuk menyalin Nominal" onclick="t4CopySingleCell(this, 'Nominal')">${t4EscapeHtml(row.nominal)}</td>
+                <td class="col-aksi">
+                    <button class="btn-row-copy" onclick="t4CopySingleRow('depo', ${idx}, this)" title="Salin 1 baris ini">Salin</button>
+                </td>
+            </tr>
+        `).join('');
+    }
+
+    if (t4WithdrawRecords.length === 0) {
+        tbodyWithdraw.innerHTML = `<tr><td colspan="6" class="empty-state">Belum ada data Withdraw.</td></tr>`;
+    } else {
+        tbodyWithdraw.innerHTML = t4WithdrawRecords.map((row, idx) => `
+            <tr>
+                <td class="col-bank copyable-cell" title="Klik untuk menyalin Bank" onclick="t4CopySingleCell(this, 'Bank')">${t4EscapeHtml(row.bank)}</td>
+                <td class="col-rek copyable-cell" title="Klik untuk menyalin No Rek" onclick="t4CopySingleCell(this, 'No Rek')">${t4EscapeHtml(row.noRek)}</td>
+                <td class="col-user copyable-cell" title="Klik untuk menyalin Username" onclick="t4CopySingleCell(this, 'Username')">${t4EscapeHtml(row.username)}</td>
+                <td class="col-nama copyable-cell" title="Klik untuk menyalin Nama Rekening" onclick="t4CopySingleCell(this, 'Nama Rekening')">${t4EscapeHtml(row.namaRek)}</td>
+                <td class="col-nom copyable-cell" title="Klik untuk menyalin Nominal" onclick="t4CopySingleCell(this, 'Nominal')">${t4EscapeHtml(row.nominal)}</td>
+                <td class="col-aksi">
+                    <button class="btn-row-copy" onclick="t4CopySingleRow('withdraw', ${idx}, this)" title="Salin 1 baris ini">Salin</button>
+                </td>
+            </tr>
+        `).join('');
+    }
+}
+
+// Salin seluruh data tabel (menyertakan 1 kolom kosong setelah TRX ID pada Depo)
+function t4CopyAllTableData(type) {
+    const records = type === 'depo' ? t4DepoRecords : t4WithdrawRecords;
+    const label = type === 'depo' ? 'DOC Depo' : 'DOC WITHDRAW';
+
+    if (records.length === 0) {
+        t4ShowToast(`⚠️ Tidak ada data pada ${label} untuk disalin.`);
+        return;
+    }
+
+    const lines = records.map(r => {
+        if (type === 'depo') {
+            return `${r.bank}\t${r.noRek}\t${r.username}\t${r.trxId}\t\t${r.nominal}`;
+        } else {
+            return `${r.bank}\t${r.noRek}\t${r.username}\t${r.namaRek}\t${r.nominal}`;
+        }
+    });
+
+    t4WriteToClipboard(lines.join('\n'), `📋 Semua data ${label} (${records.length} baris) berhasil disalin!`);
+}
+
+// Hapus semua data
+function t4ClearAllData() {
+    document.getElementById('t4-raw-input').value = '';
+    t4DepoRecords = [];
+    t4WithdrawRecords = [];
+    t4SeenKeys.clear();
+    t4RenderTables();
+    t4UpdateStats();
+    t4ShowToast('🗑️ Semua data telah dihapus.');
+}
+
+function t4EscapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
 </script>
 
 <script>
