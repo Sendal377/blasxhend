@@ -56,7 +56,7 @@ body { min-height: 100vh; color: #b0b8d0; font-family: 'Rajdhani', sans-serif; b
 .embers { position: fixed; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
 .embr { position: absolute; border-radius: 50%; animation: eRi linear infinite; }
 @keyframes eRi { 0% { transform: translateY(0) translateX(0) scale(1); opacity: 0; } 10% { opacity: 1; } 50% { transform: translateY(-50vh) translateX(20px) scale(0.7); opacity: 0.7; } 100% { transform: translateY(-105vh) translateX(-10px) scale(0.2); opacity: 0; } }
-.content { position: relative; z-index: 4; width: min(1160px, 100%); margin: 0 auto; padding: 24px 20px 160px; }
+.content { position: relative; z-index: 4; width: min(1880px, 100%); margin: 0 auto; padding: 24px 20px 160px; }
 @keyframes trB { 0% { background-position: 0% 0%; } 25% { background-position: 100% 0%; } 50% { background-position: 100% 100%; } 75% { background-position: 0% 100%; } 100% { background-position: 0% 0%; } }
 .nf { padding: 2px; border-radius: 16px; position: relative; background: linear-gradient(135deg, var(--nc), var(--nm), var(--nl), var(--na), var(--np), var(--nc)); background-size: 500% 500%; animation: trB 6s linear infinite; }
 .nf::before { content: ""; position: absolute; inset: -4px; border-radius: 20px; background: linear-gradient(135deg, rgba(0,240,255,0.07), rgba(255,0,222,0.05), transparent); background-size: 500% 500%; animation: trB 6s linear infinite; filter: blur(8px); z-index: -1; }
@@ -234,7 +234,7 @@ button { position: relative; overflow: hidden; font-family: 'Orbitron', monospac
     100%{ transform:translate(-50%,-50%) rotate(360deg) scale(.88); }
 }
 
-.container{ width:100%; max-width:1100px; margin:auto; display:flex; flex-direction:column; gap:18px; position:relative; }
+.container{ width:100%; max-width:1880px; margin:auto; display:flex; flex-direction:column; gap:18px; position:relative; }
 .neon-title{ text-align:center; padding:5px 0 12px; }
 .neon-title img{ display:block; margin:0 auto 10px; max-width:100%; height:auto; }
 .neon-title h1{ font-size:31px; font-weight:950; letter-spacing:8px; color:#fff3b0; text-shadow:0 0 5px #fff, 0 0 13px var(--gold), 0 0 30px var(--gold2), 0 0 60px rgba(255,143,0,.35); animation:titleGlow 2.8s ease-in-out infinite alternate; }
@@ -388,6 +388,80 @@ button { position: relative; overflow: hidden; font-family: 'Orbitron', monospac
 }
 
 /* ================================================================
+   [F] STYLE TAB 5 (DOC DEPO & DOC WITHDRAW — PENGOLOH TRANSAKSI)
+        Seluruh style tool mandiri di-scope penuh ke #tab5 agar
+        tidak menimpa style Tab 1-4.
+================================================================ */
+#tab5{
+    --bg-dark:#0a0a0a; --bg-panel:#141414; --bg-table-head:#1f1f1f;
+    --border-color:#333333; --accent-yellow:#ffd000; --accent-yellow-hover:#e5bb00;
+    --text-white:#ffffff; --text-muted:#b3b3b3; --danger:#ff4d4d;
+    font-family:"Segoe UI",Tahoma,Geneva,Verdana,sans-serif;
+    color:var(--text-white); line-height:1.45;
+    background:var(--bg-dark);
+    border-radius:16px; padding:20px;
+    position:relative; overflow:hidden;
+}
+#tab5 .t5-header{ display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid var(--accent-yellow); padding-bottom:12px; margin-bottom:20px; flex-wrap:wrap; gap:10px; }
+#tab5 .t5-header h1{ font-size:1.3rem; letter-spacing:1px; color:var(--accent-yellow); text-transform:uppercase; }
+#tab5 .t5-header p{ font-size:0.85rem; color:var(--text-muted); }
+#tab5 .panel{ background-color:var(--bg-panel); border:1px solid var(--border-color); border-radius:8px; padding:16px; margin-bottom:20px; }
+#tab5 .section-label{ display:block; font-weight:600; color:var(--accent-yellow); margin-bottom:8px; font-size:0.95rem; }
+#tab5 .helper-text{ font-size:0.8rem; color:var(--text-muted); margin-bottom:10px; }
+#tab5 textarea{ width:100%; height:130px; background-color:#050505; color:var(--text-white); border:1px solid #444; border-radius:6px; padding:12px; font-family:"Consolas",monospace; font-size:0.85rem; resize:vertical; outline:none; transition:border-color .2s; }
+#tab5 textarea:focus{ border-color:var(--accent-yellow); }
+#tab5 .prefix-option{ display:flex; align-items:center; gap:10px; margin-top:14px; cursor:pointer; user-select:none; width:fit-content; max-width:100%; }
+#tab5 .prefix-option input[type="checkbox"]{ width:18px; height:18px; accent-color:var(--accent-yellow); cursor:pointer; flex-shrink:0; }
+#tab5 .prefix-option span{ font-weight:700; font-size:0.92rem; color:var(--accent-yellow); letter-spacing:0.4px; }
+#tab5 .controls{ display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; align-items:center; }
+#tab5 select, #tab5 button{ font-family:"Segoe UI",Tahoma,Geneva,Verdana,sans-serif; letter-spacing:normal; text-transform:none; padding:9px 16px; border-radius:6px; font-size:0.88rem; font-weight:600; cursor:pointer; transition:all 0.2s ease; }
+#tab5 select{ background-color:#1f1f1f; color:var(--text-white); border:1px solid var(--border-color); outline:none; max-width:100%; }
+#tab5 .btn-primary{ background-color:var(--accent-yellow); color:#000000; border:none; }
+#tab5 .btn-primary:hover{ background-color:var(--accent-yellow-hover); }
+#tab5 .btn-secondary{ background-color:#262626; color:var(--text-white); border:1px solid #444; }
+#tab5 .btn-secondary:hover{ border-color:var(--accent-yellow); color:var(--accent-yellow); }
+#tab5 .btn-danger{ background-color:#3a1616; color:var(--danger); border:1px solid var(--danger); }
+#tab5 .btn-danger:hover{ background-color:var(--danger); color:#ffffff; }
+#tab5 .btn-sm{ padding:4px 10px; font-size:0.78rem; border-radius:4px; }
+#tab5 .status-bar{ margin-left:auto; font-size:0.85rem; color:var(--accent-yellow); font-weight:600; }
+#tab5 .tips-bar{ margin-top:12px; font-size:0.8rem; color:var(--text-muted); }
+#tab5 .tips-bar strong{ color:var(--accent-yellow); }
+#tab5 .tables-grid{ display:grid; grid-template-columns:1fr; gap:24px; }
+@media (min-width:1280px){
+    #tab5 .tables-grid{ grid-template-columns:1.15fr 0.85fr; }
+}
+#tab5 .table-card{ background-color:var(--bg-panel); border:1px solid var(--border-color); border-radius:8px; overflow:hidden; }
+#tab5 .table-header{ display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; padding:12px 16px; background-color:#1b1b1b; border-bottom:2px solid var(--accent-yellow); }
+#tab5 .table-header h2{ font-size:1.05rem; color:var(--accent-yellow); letter-spacing:0.5px; }
+#tab5 .table-header .badge{ background-color:var(--accent-yellow); color:#000; padding:2px 8px; border-radius:12px; font-size:0.75rem; font-weight:700; margin-left:8px; }
+#tab5 .table-actions{ display:flex; gap:8px; }
+#tab5 .table-wrapper{ overflow-x:auto; }
+#tab5 table{ width:100%; border-collapse:collapse; font-size:0.82rem; white-space:nowrap; }
+#tab5 thead th{ background-color:var(--bg-table-head); color:var(--accent-yellow); padding:10px; text-align:left; border-bottom:1px solid var(--border-color); border-right:1px solid #262626; text-transform:uppercase; font-size:0.75rem; }
+#tab5 tbody td{ padding:9px 10px; border-bottom:1px solid #222222; border-right:1px solid #1e1e1e; color:var(--text-white); }
+#tab5 tbody tr:hover{ background-color:#1d1d1d; }
+#tab5 td.copyable{ cursor:pointer; }
+#tab5 td.copyable:hover{ color:var(--accent-yellow); }
+#tab5 td.nominal{ text-align:right; font-family:"Consolas",monospace; font-weight:700; color:var(--accent-yellow); }
+#tab5 td.trx-id{ font-family:"Consolas",monospace; font-size:0.78rem; color:#d9d9d9; }
+#tab5 .empty-row td{ text-align:center; color:var(--text-muted); padding:24px; font-style:italic; }
+#t5-toast{ position:fixed; bottom:20px; right:20px; background-color:#ffd000; color:#000000; padding:10px 18px; border-radius:6px; font-weight:700; font-size:0.88rem; font-family:"Segoe UI",Tahoma,Geneva,Verdana,sans-serif; box-shadow:0 4px 12px rgba(0,0,0,0.6); opacity:0; transform:translateY(20px); transition:all 0.25s ease; pointer-events:none; z-index:9999; }
+#t5-toast.show{ opacity:1; transform:translateY(0); }
+@media (max-width:700px){
+    #tab5{ padding:10px; border-radius:12px; }
+    #tab5 .panel{ padding:12px; }
+    #tab5 .t5-header h1{ font-size:1.05rem; }
+    #tab5 .status-bar{ margin-left:0; }
+    #tab5 table{ font-size:0.75rem; }
+    #tab5 thead th, #tab5 tbody td{ padding:8px 6px; }
+}
+
+/* --- MODE LUAS SEMUA TAB: container utama (.content) dan .container
+       (Tab 2/3) kini memakai lebar penuh min(1880px, 100%), sehingga
+       Tab 1, Tab 2, Tab 3, Tab 4, dan Tab 5 semua diperlebar sama rata.
+       Pada layar kecil otomatis 100% lebar perangkat --- */
+
+/* ================================================================
    [E] RESPONSIVE
 ================================================================ */
 @media (max-width:700px){
@@ -434,6 +508,7 @@ button { position: relative; overflow: hidden; font-family: 'Orbitron', monospac
             <button class="tab-btn tgold" onclick="showTab('tab2', this)">&#9889; WD ALL BANK</button>
             <button class="tab-btn tgold" onclick="showTab('tab3', this)">&#9878; WD REPORT</button>
             <button class="tab-btn tgold" onclick="showTab('tab4', this)">&#9881; ZONAMAIN</button>
+            <button class="tab-btn tgold" onclick="showTab('tab5', this)">&#128196; QRIS MINERAPAY</button>
         </div>
 
         <!-- ===== TAB 1 : SC DEPO BCA ===== -->
@@ -753,6 +828,106 @@ Mendukung copy-paste langsung dari Google Sheets / Excel maupun teks blok (Order
             </div>
 
             <div id="t4-toast" class="t4-toast">Pesan Notifikasi</div>
+        </div>
+
+        <!-- ===== TAB 5 : DOC DEPO & DOC WITHDRAW (PENGOLOH TRANSAKSI) ===== -->
+        <div id="tab5" class="tab-panel">
+            <div class="t5-header">
+                <div>
+                    <h1>DOC DEPO &amp; DOC WITHDRAW</h1>
+                    <p>Otomatis mengisi DOC DEPO &amp; DOC WITHDRAW, anti duplikat TRX ID, prefix e-wallet, dan format pemisah ribuan</p>
+                </div>
+                <button class="btn-danger" onclick="t5ClearAll()">Hapus Semua Data</button>
+            </div>
+
+            <section class="panel">
+                <label class="section-label" for="t5-raw-input">Input Data Mentah (Tempel / Paste langsung dari Excel atau Spreadsheet)</label>
+                <div class="helper-text">
+                    Tempel baris data dari spreadsheet. Secara bawaan data akan langsung disusun ke <strong>DOC DEPO</strong> (nominal negatif) dan <strong>DOC WITHDRAW</strong> (nominal positif).
+                </div>
+                <textarea id="t5-raw-input" placeholder="Tempel data transaksi di sini..."></textarea>
+
+                <!-- CHECKBOX PREFIX E-WALLET -->
+                <label class="prefix-option" for="t5-prefix-check">
+                    <input type="checkbox" id="t5-prefix-check" checked onchange="t5RenderTables()" />
+                    <span>TAMBAH PREFIX E-WALLET &nbsp;DANA 3901 / GOPAY 70001 / OVO 39358 / LINKAJA 09110</span>
+                </label>
+
+                <div class="controls">
+                    <select id="t5-mode-select">
+                        <option value="BOTH" selected>Mode: Masukkan ke Keduanya (DEPO &amp; WITHDRAW)</option>
+                        <option value="DEPO">Hanya DOC DEPO</option>
+                        <option value="WITHDRAW">Hanya DOC WITHDRAW</option>
+                    </select>
+                    <button class="btn-primary" onclick="t5ProcessData()">Proses &amp; Susun Data</button>
+                    <button class="btn-secondary" onclick="t5ClearInput()">Bersihkan Input</button>
+                    <span class="status-bar" id="t5-status-bar">Siap memproses data.</span>
+                </div>
+
+                <div class="tips-bar">
+                    Tips Salin Satu per Satu: Klik tombol <strong>Salin</strong> di ujung kanan baris untuk menyalin 1 baris penuh, atau <strong>klik langsung pada teks/angka sel mana pun</strong> untuk menyalin item tersebut saja.
+                </div>
+            </section>
+
+            <div class="tables-grid">
+                <!-- TABEL DOC DEPO -->
+                <div class="table-card">
+                    <div class="table-header">
+                        <h2>DOC DEPO <span class="badge" id="t5-depo-count">0</span></h2>
+                        <div class="table-actions">
+                            <button class="btn-primary btn-sm" onclick="t5CopyTable('DEPO')">Salin Semua</button>
+                            <button class="btn-danger btn-sm" onclick="t5ClearTable('DEPO')">Hapus</button>
+                        </div>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Bank</th>
+                                    <th>No. Rekening</th>
+                                    <th>Nama Rekening</th>
+                                    <th>TRX ID</th>
+                                    <th>Nominal</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="t5-depo-body">
+                                <tr class="empty-row"><td colspan="6">Belum ada data DOC DEPO.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- TABEL DOC WITHDRAW -->
+                <div class="table-card">
+                    <div class="table-header">
+                        <h2>DOC WITHDRAW <span class="badge" id="t5-wd-count">0</span></h2>
+                        <div class="table-actions">
+                            <button class="btn-primary btn-sm" onclick="t5CopyTable('WITHDRAW')">Salin Semua</button>
+                            <button class="btn-danger btn-sm" onclick="t5ClearTable('WITHDRAW')">Hapus</button>
+                        </div>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Bank</th>
+                                    <th>No. Rekening</th>
+                                    <th></th>
+                                    <th>Nama Rekening</th>
+                                    <th>Nominal</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="t5-wd-body">
+                                <tr class="empty-row"><td colspan="6">Belum ada data DOC WITHDRAW.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="t5-toast">Tersalin ke clipboard!</div>
         </div>
 
     <!-- ===== Modal Tab 1 ===== -->
@@ -2793,6 +2968,326 @@ function t4EscapeHtml(text) {
     div.textContent = text;
     return div.innerHTML;
 }
+</script>
+
+<script>
+/* ================================================================
+   SCRIPT 5 — DOC DEPO & DOC WITHDRAW (TAB 5)
+   Di-salin dari file mandiri "Pengolah Transaksi".
+   HANYA nama fungsi & id elemen yang bentrok dengan Script 1-4
+   yang di-rename dengan prefix "t5" — logika di dalamnya TIDAK
+   DIUBAH SAMA SEKALI. localStorage memakai key set milik tab 5
+   sehingga tidak mengganggu data/fitur tab lain.
+================================================================ */
+const T5_LEGACY_KEYS = [
+  'tx_doc_depo_v1',
+  'tx_doc_withdraw_v1',
+  'tx_doc_depo_v2',
+  'tx_doc_withdraw_v2',
+  'tx_doc_depo_v3',
+  'tx_doc_withdraw_v3',
+  'tx_doc_depo_v4',
+  'tx_doc_withdraw_v4'
+];
+T5_LEGACY_KEYS.forEach(k => localStorage.removeItem(k));
+
+const T5_STORAGE_KEY_DEPO = 'tx_doc_depo_v5';
+const T5_STORAGE_KEY_WD = 'tx_doc_withdraw_v5';
+
+// Mulai selalu bersih tanpa data sisa sesi lama
+localStorage.removeItem(T5_STORAGE_KEY_DEPO);
+localStorage.removeItem(T5_STORAGE_KEY_WD);
+
+let t5DepoData = [];
+let t5WdData = [];
+
+const T5_EWALLET_PREFIXES = {
+  'DANA': '3901',
+  'GOPAY': '70001',
+  'OVO': '39358',
+  'LINKAJA': '09110'
+};
+
+function t5GetFormattedRek(bank, rek, applyPrefix = false) {
+  const cleanBank = (bank || '').toUpperCase().trim();
+  const cleanRek = String(rek || '').trim();
+  if (!applyPrefix) return cleanRek;
+
+  for (const [wallet, prefix] of Object.entries(T5_EWALLET_PREFIXES)) {
+    if (cleanBank.includes(wallet)) {
+      return cleanRek.startsWith(prefix) ? cleanRek : prefix + cleanRek;
+    }
+  }
+  return cleanRek;
+}
+
+function t5SaveStorage() {
+  localStorage.setItem(T5_STORAGE_KEY_DEPO, JSON.stringify(t5DepoData));
+  localStorage.setItem(T5_STORAGE_KEY_WD, JSON.stringify(t5WdData));
+}
+
+function t5ShowToast(msg) {
+  const toast = document.getElementById('t5-toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2200);
+}
+
+function t5SafeCopyText(text, successMsg) {
+  const temp = document.createElement('textarea');
+  temp.value = text;
+  temp.style.position = 'fixed';
+  temp.style.left = '-9999px';
+  temp.style.top = '0';
+  document.body.appendChild(temp);
+  temp.focus();
+  temp.select();
+
+  try {
+    const ok = document.execCommand('copy');
+    t5ShowToast(ok ? successMsg : 'Gagal menyalin teks.');
+  } catch (err) {
+    t5ShowToast('Gagal menyalin teks.');
+  } finally {
+    document.body.removeChild(temp);
+  }
+}
+
+function t5CopyCell(td) {
+  const val = td.innerText.trim();
+  if (!val) return;
+  t5SafeCopyText(val, `Disalin: ${val}`);
+}
+
+function t5FormatRupiahNumber(num, isNegative = false) {
+  const clean = Math.abs(Number(num) || 0);
+  const formatted = clean.toLocaleString('en-US');
+  return isNegative ? `-${formatted}` : formatted;
+}
+
+function t5ParseNominal(str) {
+  if (!str) return 0;
+  const cleaned = str.replace(/[^\d]/g, '');
+  return parseInt(cleaned, 10) || 0;
+}
+
+function t5NormalizeBank(bank) {
+  return (bank || '').trim().toUpperCase();
+}
+
+function t5ExtractRow(cols) {
+  const line = cols.join(' ');
+  let trxId = '';
+  let bank = '';
+  let rek = '';
+  let nama = '';
+  let nominal = 0;
+
+  if (cols.length >= 6) {
+    const trxIndex = cols.findIndex(c => /TGN-|[0-9a-f]{8}-[0-9a-f]{4}/i.test(c));
+    if (trxIndex !== -1) {
+      trxId = cols[trxIndex].trim();
+      bank = t5NormalizeBank(cols[trxIndex + 1]);
+      rek = (cols[trxIndex + 2] || '').trim();
+      nama = (cols[trxIndex + 3] || '').trim();
+      nominal = t5ParseNominal(cols[trxIndex + 4]);
+    }
+  }
+
+  if (!trxId) {
+    const trxMatch = line.match(/(TGN-[A-Za-z0-9-]+|TRX[-_]?[A-Za-z0-9]+)/i);
+    if (trxMatch) trxId = trxMatch[1];
+  }
+  if (!bank) {
+    const bankMatch = line.match(/(BANK\s+[A-Z\s]+|SEABANK|BCA|BNI|BRI|MANDIRI|CIMB|DANA|OVO|GOPAY|LINKAJA)/i);
+    if (bankMatch) bank = bankMatch[1].trim().toUpperCase();
+  }
+  if (!rek) {
+    const rekMatch = line.match(/\b\d{8,16}\b/);
+    if (rekMatch) rek = rekMatch[0];
+  }
+  if (!nominal) {
+    const nomMatch = line.match(/Rp\s*([\d.,]+)/i);
+    if (nomMatch) nominal = t5ParseNominal(nomMatch[1]);
+  }
+
+  if (!trxId) {
+    trxId = `AUTO-${rek}-${nominal}`;
+  }
+
+  return {
+    bank: bank || '-',
+    rek: rek || '-',
+    nama: nama || '-',
+    trxId,
+    nominal
+  };
+}
+
+function t5ProcessData() {
+  const raw = document.getElementById('t5-raw-input').value.trim();
+  const mode = document.getElementById('t5-mode-select').value;
+  if (!raw) {
+    t5ShowToast('Masukkan data terlebih dahulu!');
+    return;
+  }
+
+  const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 0);
+  let addedDepo = 0;
+  let addedWd = 0;
+  let duplicates = 0;
+
+  lines.forEach(line => {
+    const cols = line.split('\t').map(c => c.trim());
+    const item = t5ExtractRow(cols);
+
+    const insertDepo = () => {
+      if (t5DepoData.some(d => d.trxId === item.trxId)) {
+        duplicates++;
+        return;
+      }
+      t5DepoData.push({
+        bank: item.bank,
+        rek: item.rek,
+        nama: item.nama,
+        trxId: item.trxId,
+        nominal: item.nominal
+      });
+      addedDepo++;
+    };
+
+    const insertWd = () => {
+      if (t5WdData.some(d => d.trxId === item.trxId)) {
+        return;
+      }
+      t5WdData.push({
+        bank: item.bank,
+        rek: item.rek,
+        nama: item.nama,
+        trxId: item.trxId,
+        nominal: item.nominal
+      });
+      addedWd++;
+    };
+
+    if (mode === 'BOTH') {
+      insertDepo();
+      insertWd();
+    } else if (mode === 'DEPO') {
+      insertDepo();
+    } else if (mode === 'WITHDRAW') {
+      insertWd();
+    }
+  });
+
+  t5SaveStorage();
+  t5RenderTables();
+  document.getElementById('t5-status-bar').textContent =
+    `Selesai: +${addedDepo} DEPO, +${addedWd} WD | ${duplicates} duplikat dilewati.`;
+  t5ShowToast(`Berhasil! +${addedDepo} DEPO & +${addedWd} WD`);
+}
+
+function t5RenderTables() {
+  const depoBody = document.getElementById('t5-depo-body');
+  const wdBody = document.getElementById('t5-wd-body');
+  const usePrefix = document.getElementById('t5-prefix-check').checked;
+
+  document.getElementById('t5-depo-count').textContent = t5DepoData.length;
+  document.getElementById('t5-wd-count').textContent = t5WdData.length;
+
+  if (t5DepoData.length === 0) {
+    depoBody.innerHTML = `<tr class="empty-row"><td colspan="6">Belum ada data DOC DEPO.</td></tr>`;
+  } else {
+    depoBody.innerHTML = t5DepoData.map((row, idx) => `
+      <tr>
+        <td class="copyable" onclick="t5CopyCell(this)">${t5EscapeHtml(row.bank)}</td>
+        <td class="copyable" onclick="t5CopyCell(this)">${t5EscapeHtml(row.rek)}</td>
+        <td class="copyable" onclick="t5CopyCell(this)">${t5EscapeHtml(row.nama)}</td>
+        <td class="trx-id copyable" onclick="t5CopyCell(this)">${t5EscapeHtml(row.trxId)}</td>
+        <td class="nominal copyable" onclick="t5CopyCell(this)">${t5FormatRupiahNumber(row.nominal, true)}</td>
+        <td>
+          <button class="btn-secondary btn-sm" onclick="t5CopyRow('DEPO', ${idx})">Salin</button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  if (t5WdData.length === 0) {
+    wdBody.innerHTML = `<tr class="empty-row"><td colspan="6">Belum ada data DOC WITHDRAW.</td></tr>`;
+  } else {
+    wdBody.innerHTML = t5WdData.map((row, idx) => {
+      const wdRek = t5GetFormattedRek(row.bank, row.rek, usePrefix);
+      return `
+        <tr>
+          <td class="copyable" onclick="t5CopyCell(this)">${t5EscapeHtml(row.bank)}</td>
+          <td class="copyable" onclick="t5CopyCell(this)">${t5EscapeHtml(wdRek)}</td>
+          <td></td>
+          <td class="copyable" onclick="t5CopyCell(this)">${t5EscapeHtml(row.nama)}</td>
+          <td class="nominal copyable" onclick="t5CopyCell(this)">${t5FormatRupiahNumber(row.nominal, false)}</td>
+          <td>
+            <button class="btn-secondary btn-sm" onclick="t5CopyRow('WITHDRAW', ${idx})">Salin</button>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
+}
+
+function t5EscapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+function t5CopyRow(type, idx) {
+  const r = type === 'DEPO' ? t5DepoData[idx] : t5WdData[idx];
+  if (!r) return;
+  const usePrefix = document.getElementById('t5-prefix-check').checked;
+  const line = type === 'DEPO'
+    ? `${r.bank}\t${r.rek}\t${r.nama}\t${r.trxId}\t\t${t5FormatRupiahNumber(r.nominal, true)}`
+    : `${r.bank}\t${t5GetFormattedRek(r.bank, r.rek, usePrefix)}\t\t${r.nama}\t${t5FormatRupiahNumber(r.nominal, false)}`;
+  t5SafeCopyText(line, 'Baris disalin!');
+}
+
+function t5CopyTable(type) {
+  const list = type === 'DEPO' ? t5DepoData : t5WdData;
+  if (list.length === 0) {
+    t5ShowToast('Tabel masih kosong!');
+    return;
+  }
+  const usePrefix = document.getElementById('t5-prefix-check').checked;
+  const text = list.map(r =>
+    type === 'DEPO'
+      ? `${r.bank}\t${r.rek}\t${r.nama}\t${r.trxId}\t\t${t5FormatRupiahNumber(r.nominal, true)}`
+      : `${r.bank}\t${t5GetFormattedRek(r.bank, r.rek, usePrefix)}\t\t${r.nama}\t${t5FormatRupiahNumber(r.nominal, false)}`
+  ).join('\n');
+  t5SafeCopyText(text, `Semua data ${type} disalin!`);
+}
+
+function t5ClearTable(type) {
+  if (type === 'DEPO') t5DepoData = [];
+  else t5WdData = [];
+  t5SaveStorage();
+  t5RenderTables();
+  t5ShowToast(`Tabel ${type} dikosongkan.`);
+}
+
+function t5ClearInput() {
+  document.getElementById('t5-raw-input').value = '';
+}
+
+function t5ClearAll() {
+  T5_LEGACY_KEYS.forEach(k => localStorage.removeItem(k));
+  localStorage.removeItem(T5_STORAGE_KEY_DEPO);
+  localStorage.removeItem(T5_STORAGE_KEY_WD);
+  t5DepoData = [];
+  t5WdData = [];
+  t5RenderTables();
+  document.getElementById('t5-status-bar').textContent = 'Semua data dihapus.';
+  t5ShowToast('Semua data berhasil dihapus.');
+}
+
+t5RenderTables();
 </script>
 
 <script>
