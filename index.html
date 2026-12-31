@@ -837,7 +837,6 @@ Mendukung copy-paste langsung dari Google Sheets / Excel maupun teks blok (Order
                     <h1>DOC DEPO &amp; DOC WITHDRAW</h1>
                     <p>Otomatis mengisi DOC DEPO &amp; DOC WITHDRAW, anti duplikat TRX ID, prefix e-wallet, dan format pemisah ribuan</p>
                 </div>
-                <button class="btn-danger" onclick="t5ClearAll()">Hapus Semua Data</button>
             </div>
 
             <section class="panel">
@@ -862,6 +861,7 @@ Mendukung copy-paste langsung dari Google Sheets / Excel maupun teks blok (Order
                     <button class="btn-primary" onclick="t5ProcessData()">Proses &amp; Susun Data</button>
                     <button class="btn-secondary" onclick="t5ClearInput()">Bersihkan Input</button>
                     <span class="status-bar" id="t5-status-bar">Siap memproses data.</span>
+                    <button class="btn-danger" onclick="t5ClearAll()">🗑️ Hapus Semua</button>
                 </div>
 
                 <div class="tips-bar">
@@ -3277,6 +3277,7 @@ function t5ClearInput() {
 }
 
 function t5ClearAll() {
+  document.getElementById('t5-raw-input').value = '';
   T5_LEGACY_KEYS.forEach(k => localStorage.removeItem(k));
   localStorage.removeItem(T5_STORAGE_KEY_DEPO);
   localStorage.removeItem(T5_STORAGE_KEY_WD);
@@ -3284,7 +3285,7 @@ function t5ClearAll() {
   t5WdData = [];
   t5RenderTables();
   document.getElementById('t5-status-bar').textContent = 'Semua data dihapus.';
-  t5ShowToast('Semua data berhasil dihapus.');
+  t5ShowToast('🗑️ Semua data telah dihapus.');
 }
 
 t5RenderTables();
